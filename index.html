@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Translation Payroll System</title>
+  <script>
+    // Tiny visual-only cache so dark mode does not flash white before IndexedDB opens.
+    try {
+      const cached = localStorage.getItem('tpms_theme_cache');
+      if (cached === 'light' || cached === 'dark') {
+        document.documentElement.dataset.theme = cached;
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M7 9h10M7 13h6M7 17h4" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TransPay</div>
+          <div class="brand-sub">Team & Payroll</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button type="button" class="nav-item active" data-route="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="episodes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M8 2v4M16 2v4M2 10h20" />
+          </svg>
+          <span>Episodes</span>
+          <span class="nav-phase">P3</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="translators">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Translators</span>
+          <span class="nav-phase">P2</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="payroll">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2" />
+            <circle cx="12" cy="12" r="2.5" />
+            <path d="M6 12h.01M18 12h.01" />
+          </svg>
+          <span>Payroll</span>
+          <span class="nav-phase">P4</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M8 13h8M8 17h5" />
+          </svg>
+          <span>Excel & Backup</span>
+          <span class="nav-phase">P5–6</span>
+        </button>
+
+        <button type="button" class="nav-item" data-route="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="local-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Local IndexedDB • No VPN</span>
+        </div>
+        <p class="sidebar-note">Data stays on this device only. Back up regularly when available in Phase 5.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand-dot" aria-hidden="true"></div>
+          <h1 id="pageTitle" class="page-title">Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="period-control" aria-label="Payroll period selector">
+            <button type="button" id="prevPeriodBtn" class="icon-btn icon-btn-sm" aria-label="Previous payroll period" title="Previous period">‹</button>
+            <button type="button" id="currentPeriodBtn" class="period-label" title="Jump to current payroll period">
+              <span id="periodKeyText">—</span>
+            </button>
+            <button type="button" id="nextPeriodBtn" class="icon-btn icon-btn-sm" aria-label="Next payroll period" title="Next period">›</button>
+          </div>
+
+          <button type="button" id="profileBtn" class="profile-pill" title="Switch or manage operator profiles">
+            <span class="profile-avatar" id="activeProfileInitial">D</span>
+            <span class="profile-name" id="activeProfileName">Default Team</span>
+          </button>
+
+          <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme" title="Toggle Dark / Light theme">
+            <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="viewRoot" class="content" tabindex="-1">
+        <div class="boot-state">Initializing local database…</div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+      <button type="button" class="bottom-nav-item active" data-route="dashboard">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-route="episodes">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="M8 2v4M16 2v4M2 10h20" />
+        </svg>
+        <span>Episodes</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-route="translators">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+        </svg>
+        <span>Team</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-route="payroll">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="2" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <span>Payroll</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-route="settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Operator Profile Switcher Modal -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="profileModalTitle" class="modal-title">Operator Profiles</h2>
+          <p class="modal-sub">Each profile uses its own isolated IndexedDB database.</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="profileModal" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="profileList" class="profile-list"></div>
+
+        <form id="createProfileForm" class="create-profile-form" novalidate>
+          <label for="newProfileName" class="field-label">Create New Profile</label>
+          <div class="input-row">
+            <input type="text" id="newProfileName" class="input" maxlength="40" placeholder="e.g. Main Team, Night Shift, Test" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Create</button>
+          </div>
+          <p id="profileFormError" class="field-error" hidden></p>
+        </form>
+
+        <div class="info-callout">
+          <strong>Device-local storage:</strong> Profiles do not automatically sync across phones or laptops. Data stays only in this browser until you export a backup.
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-modal="profileModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Profile Modal -->
+  <div id="renameProfileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="renameProfileTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="renameProfileTitle" class="modal-title">Rename Profile</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="renameProfileModal" aria-label="Close">×</button>
+      </div>
+      <form id="renameProfileForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="renameProfileId" />
+          <label for="renameProfileInput" class="field-label">New Profile Name</label>
+          <input type="text" id="renameProfileInput" class="input" maxlength="40" autocomplete="off" />
+          <p id="renameProfileError" class="field-error" hidden></p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close-modal="renameProfileModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reusable Destructive Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="confirmTitle" class="modal-title">Confirm Action</h2>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-modal="confirmModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-text"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger-solid">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
